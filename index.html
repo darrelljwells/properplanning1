@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Proper Xchange — Exchange Chaos for Calm</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    /* ---------- BRAND VISUAL RULES ---------- */
+    :root{
+      --bg:#fafafa;
+      --text:#111;
+      --accent:#b3b3b3;
+      --space:clamp(1.5rem, 4vw, 3rem);
+      --sharp:#e0e0e0;
+    }
+    *{box-sizing:border-box;margin:0;font-feature-settings:"kern" 1;}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.4;
+      letter-spacing:.01em;
+    }
+    img,video{max-width:100%;display:block;}
+    section{
+      padding:var(--space);
+      display:grid;
+      gap:var(--space);
+      grid-template-columns:repeat(6,1fr);
+    }
+    .full{grid-column:1/-1;}
+    .calm{grid-column:span 3;}
+    @media(max-width:700px){.calm{grid-column:1/-1;}}
+    h1,h2,h3{letter-spacing:-.02em;font-weight:500;}
+    h1{font-size:clamp(2rem,5vw,3.2rem);}
+    h2{font-size:clamp(1.2rem,3vw,1.8rem);}
+    p{max-width:65ch;}
+    button{
+      border:1px solid var(--text);
+      background:transparent;
+      padding:.6rem 1.2rem;
+      cursor:pointer;
+      font:inherit;
+      transition:background .2s,color .2s;
+    }
+    button:hover{background:var(--text);color:var(--bg);}
+    .noise{
+      filter:contrast(1.1) saturate(0);
+      transition:filter .4s;
+    }
+    .quiet{filter:contrast(.9) saturate(0) brightness(1.05);}
+    /* ---------- CHAOS → CALM SWITCH ---------- */
+    #chaos-calm{
+      position:relative;
+      height:60vh;
+      overflow:hidden;
+    }
+    #chaos-calm video{
+      position:absolute;
+      inset:0;
+      width:100%;height:100%;object-fit:cover;
+      transition:opacity .8s;
+    }
+    #chaos-calm .overlay{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(250,250,250,.3);
+      backdrop-filter:blur(2px);
+    }
+    /* ---------- RANT CARD ---------- */
+    .rant{
+      border-left:3px solid var(--accent);
+      padding-left:1rem;
+    }
+    .rant em{
+      display:block;
+      margin-top:.5rem;
+      font-style:normal;
+      opacity:.6;
+    }
+    /* ---------- DILUTION TABLE ---------- */
+    table{width:100%;border-collapse:collapse;margin-top:1rem;}
+    th,td{padding:.5rem .75rem;text-align:left;border-bottom:1px solid var(--sharp);}
+    th{font-weight:500;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;}
+    /* ---------- CART ---------- */
+    #cart{
+      position:fixed;
+      top:0;right:0;bottom:0;
+      width:min(380px,90vw);
+      background:var(--bg);
+      border-left:1px solid var(--sharp);
+      transform:translateX(100%);
+      transition:transform .35s;
+      padding:var(--space);
+      display:flex;flex-direction:column;gap:1rem;
+    }
+    #cart.open{transform:translateX(0);}
+  </style>
+</head>
+<body>
+  <!-- ---------- HERO / BRAND CORE ---------- -->
+  <section>
+    <h1 class="full">Exchange Chaos for Calm.</h1>
+    <p class="calm">Proper Xchange is a luxury aromatherapy spray—modern emotional tool, not a ritual. If an idea does not increase the perception of control, it does not ship.</p>
+    <div class="calm" style="justify-self:end">
+      <button onclick="toggleCart()">Shop 2&nbsp;oz Keep&nbsp;Calm</button>
+    </div>
+  </section>
+
+  <!-- ---------- CHAOS → CALM SWITCHER ---------- -->
+  <section id="chaos-calm" class="full">
+    <video id="chaos" class="noise" autoplay muted loop>
+      <source src="https://proper-xchange.s3.eu-north-1.amazonaws.com/chaos-loop.mp4" type="video/mp4">
+    </video>
+    <video id="calm" class="quiet" style="opacity:0" autoplay muted loop>
+      <source src="https://proper-xchange.s3.eu-north-1.amazonaws.com/calm-loop.mp4" type="video/mp4">
+    </video>
+    <div class="overlay">
+      <button id="toggle-btn" onclick="swap()">Show Calm</button>
+    </div>
+  </section>
+
+  <!-- ---------- TIKTOK RANT FEED ---------- -->
+  <section>
+    <h2 class="full">Rants — but you ain’t hear this from me.</h2>
+    <div class="rant calm">
+      <p>Most meetings are just anxiety with a calendar invite.</p>
+      <em>—but you ain’t hear this from me.</em>
+    </div>
+    <div class="rant calm">
+      <p>Convenience turned into unpaid labor.</p>
+      <em>—but you ain’t hear this from me.</em>
+    </div>
+    <div class="rant calm">
+      <p>Another system won’t fix too much input.</p>
+      <em>—but you ain’t hear this from me.</em>
+    </div>
+  </section>
+
+  <!-- ---------- PRODUCT OUTCOME ---------- -->
+  <section>
+    <h2 class="full">Outcome-first. No mythology.</h2>
+    <div class="calm">
+      <h3>Focus</h3>
+      <p>Return to yourself. Precision over noise.</p>
+    </div>
+    <div class="calm">
+      <h3>Reset</h3>
+      <p>Between decisions. After overstimulation. Control regained.</p>
+    </div>
+  </section>
+
+  <!-- ---------- DILUTION AUTHORITY (APP PREVIEW) ---------- -->
+  <section>
+    <h2 class="full">Proper Dilution — specs, not spells.</h2>
+    <table>
+      <thead>
+        <tr><th>Use-case</th><th>Light reset</th><th>Daily use</th><th>Strong space</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Room / Linen</td><td>2 drops / oz</td><td>4 drops / oz</td><td>8 drops / oz</td></tr>
+        <tr><td>Personal</td><td>1 drop / oz</td><td>2 drops / oz</td><td>4 drops / oz</td></tr>
+        <tr><td>Focus / Work</td><td>1 drop / oz</td><td>3 drops / oz</td><td>6 drops / oz</td></tr>
+      </tbody>
+    </table>
+    <p class="full" style="margin-top:1rem;font-size:.9rem;opacity:.6">Ratios are final. No essential-oil overload. No mystic explanations.</p>
+  </section>
+
+  <!-- ---------- FOOTER / GROWTH FILTER ---------- -->
+  <section style="border-top:1px solid var(--sharp);font-size:.8rem">
+    <p class="full">Every decision on this page passes the Growth Filter: reinforces calm, feels premium, would sit next to a luxury car, simplifies noise.</p>
+  </section>
+
+  <!-- ---------- MINI CART ---------- -->
+  <aside id="cart">
+    <h3>Keep Calm — 2&nbsp;oz</h3>
+    <p>Luxury aromatherapy spray. Outcome: Reset.</p>
+    <label>Qty
+      <select id="qty"><option>1</option><option>2</option><option>3</option></select>
+    </label>
+    <button onclick="checkout()">Checkout — $42</button>
+    <button onclick="toggleCart()">Close</button>
+  </aside>
+
+  <script>
+    /* ---------- CHAOS / CALM SWAP ---------- */
+    function swap(){
+      const chaos=document.getElementById('chaos');
+      const calm=document.getElementById('calm');
+      const btn=document.getElementById('toggle-btn');
+      const isChaos=chaos.style.opacity!=='0';
+      chaos.style.opacity=isChaos?0:1;
+      calm.style.opacity=isChaos?1:0;
+      btn.textContent=isChaos?'Show Chaos':'Show Calm';
+    }
+    /* ---------- CART ---------- */
+    function toggleCart(){document.getElementById('cart').classList.toggle('open');}
+    function checkout(){alert('Stripe + TikTok Shop integration ready. Replace with your keys.');}
+  </script>
+</body>
+</html>
